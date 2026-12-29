@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='darkroom'] {
+  --bg-canvas: #0D0D0C;
+  --bg-elevated: #161614;
+  --bg-subtle: #1E1D1A;
+  --border-hairline: #2A2926;
+  --border-strong: #3E3C37;
+  --text-primary: #E6E2D8;
+  --text-secondary: #8E8B82;
+  --text-muted: #5F5C55;
+  --accent-vermilion: #D94E34;
+  --accent-celadon: #7F917C;
+  --accent-amber: #D4943A;
+  --grain-opacity: 0.025;
+  color-scheme: dark;
+}
+
+[data-theme='monograph'] {
+  --bg-canvas: #F3EFE6;
+  --bg-elevated: #FAF7F1;
+  --bg-subtle: #EAE4D7;
+  --border-hairline: #D5CFC2;
+  --border-strong: #B4AC9C;
+  --text-primary: #141413;
+  --text-secondary: #56534C;
+  --text-muted: #827D73;
+  --accent-vermilion: #B8332A;
+  --accent-celadon: #4F634C;
+  --accent-amber: #A66A1A;
+  --grain-opacity: 0.022;
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    border-color: var(--border-hairline);
+  }
+}
+
+/* Subtle film-grain / uncoated monograph paper noise overlay */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Editorial scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Tabular monospace precision */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Monograph Typography Helpers */
+.editorial-heading {
+  font-family: 'Instrument Serif', 'Newsreader', Georgia, serif;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.monograph-prose {
+  font-family: 'Newsreader', Georgia, serif;
+  line-height: 1.65;
+}
+
+.swiss-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Sharp Editorial Form Controls */
+.editorial-input {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  color: var(--text-primary);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.editorial-input:focus {
+  outline: none;
+  border-color: var(--accent-vermilion);
+}
+
+.editorial-input::placeholder {
+  color: var(--text-muted);
+}
+
+.editorial-btn {
+  border-radius: 2px;
+  border: 1px solid var(--border-hairline);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+/* Print / Monograph Reader rules */
+@media print {
+  .no-print,
+  .film-grain-overlay {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .print-monograph {
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
